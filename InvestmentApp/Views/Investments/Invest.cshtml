@@ -1,0 +1,27 @@
+﻿@model InvestmentApp.Models.Investment
+
+<h2>💰 Đầu tư</h2>
+
+<div class="card p-3 mb-3">
+    <h4>@Model.Name</h4>
+    <p>Lợi nhuận: @Model.ExpectedReturn %</p>
+    <p>Rủi ro: @Model.RiskLevel</p>
+</div>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form asp-action="Invest" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="form-group">
+        <label>Số tiền</label>
+        <input type="number" name="amount" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-success mt-2">
+        Đầu tư
+    </button>
+</form>

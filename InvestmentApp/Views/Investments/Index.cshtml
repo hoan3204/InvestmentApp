@@ -1,0 +1,33 @@
+﻿@model IEnumerable<InvestmentApp.Models.Investment>
+
+<h2 class="mb-4">📊 Danh sách đầu tư</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card p-3">
+
+                <h5>@item.Name</h5>
+
+                <p>📌 Loại: @item.Type</p>
+
+                <p>💹 Lợi nhuận: <strong>@item.ExpectedReturn %</strong></p>
+
+                <p>
+                    ⚠️ Rủi ro:
+                    <span class="badge
+                    @(item.RiskLevel == "Low" ? "bg-success" :
+                      item.RiskLevel == "Medium" ? "bg-warning" : "bg-danger")">
+                        @item.RiskLevel
+                    </span>
+                </p>
+
+                <a href="/Investments/Invest/@item.Id" class="btn btn-success w-100">
+                    💰 Invest
+                </a>
+
+            </div>
+        </div>
+    }
+</div>

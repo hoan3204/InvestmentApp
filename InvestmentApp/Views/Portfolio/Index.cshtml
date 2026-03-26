@@ -1,0 +1,26 @@
+﻿@model List<InvestmentApp.Models.Portfolio>
+
+<h2>📈 My Portfolio</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Dự án</th>
+            <th>Số tiền</th>
+            <th>Lợi nhuận</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Investment.Name</td>
+                <td>@item.Amount VNĐ</td>
+                <td class="text-success">
+                    @(item.Amount * item.Investment.ExpectedReturn / 100)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

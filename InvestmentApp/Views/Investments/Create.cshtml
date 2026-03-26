@@ -1,0 +1,80 @@
+﻿@model InvestmentApp.Models.Investment
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create Investment</h1>
+
+<h4>Investment</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Name -->
+            <div class="form-group mb-2">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <!-- Type -->
+            <div class="form-group mb-2">
+                <label asp-for="Type"></label>
+                <input asp-for="Type" class="form-control" placeholder="Stock, Crypto..." />
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+
+            <!-- Expected Return -->
+            <div class="form-group mb-2">
+                <label asp-for="ExpectedReturn"></label>
+                <input asp-for="ExpectedReturn" class="form-control" />
+                <span asp-validation-for="ExpectedReturn" class="text-danger"></span>
+            </div>
+
+            <!-- Duration -->
+            <div class="form-group mb-2">
+                <label asp-for="Duration"></label>
+                <input asp-for="Duration" class="form-control" />
+                <span asp-validation-for="Duration" class="text-danger"></span>
+            </div>
+
+            <!-- RiskLevel (QUAN TRỌNG - dropdown) -->
+            <div class="form-group mb-2">
+                <label asp-for="RiskLevel"></label>
+                <select asp-for="RiskLevel" class="form-control">
+                    <option value="">-- Chọn mức rủi ro --</option>
+                    <option value="Low">🟢 Low</option>
+                    <option value="Medium">🟡 Medium</option>
+                    <option value="High">🔴 High</option>
+                </select>
+                <span asp-validation-for="RiskLevel" class="text-danger"></span>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group mb-2">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <!-- KHÔNG cho nhập CreatedAt -->
+            <!-- nó sẽ tự set trong Model -->
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
